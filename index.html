@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101222">
+  <title>Lorecy — Votre espace d’idées</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/espace.css">
+<script src="/app.js" defer></script>
+<script src="/espace.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Accueil Lorecy">
+        <span class="logo" aria-hidden="true">L<span></span></span>
+        <span>Lorecy<small>VOTRE ASSISTANT IA</small></span>
+      </a>
+
+      <button id="new-chat" class="new-chat" type="button">
+        <span aria-hidden="true">＋</span> Nouvelle discussion
+      </button>
+
+      <div class="sidebar-content">
+        <p class="section-label">VOTRE ESPACE</p>
+        <div class="active-conversation">
+          <span class="conversation-dot"></span>
+          <span id="conversation-title">Discussion actuelle</span>
+        </div>
+
+        <div class="side-card">
+          <span class="mini-star" aria-hidden="true">✦</span>
+          <h3>Une idée devient possible.</h3>
+          <p>Écrivez, apprenez et créez à votre rythme avec Lorecy.</p>
+        </div>
+      </div>
+
+      <div class="profile">
+        <span class="avatar">V</span>
+        <div>Votre espace<small>Conversation locale</small></div>
+        <span class="status-dot" aria-hidden="true"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">Lorecy <span>Assistant personnel</span></div>
+        <div class="private-badge">Un espace pour vos idées</div>
+      </header>
+
+      <div id="scroll-area" class="scroll-area">
+        <section id="welcome" class="welcome">
+          <div class="welcome-icon" aria-hidden="true">✦</div>
+          <p class="eyebrow">UN PEU D’INSPIRATION. BEAUCOUP DE POSSIBILITÉS.</p>
+          <h1>Bonjour, je suis <span>Lorecy.</span></h1>
+          <p class="intro">
+            Une question, une idée, un projet ?<br>
+            Construisons la suite ensemble.
+          </p>
+
+          <div class="suggestions">
+            <button type="button"
+              data-prompt="Aide-moi à écrire un e-mail professionnel clair.">
+              <span class="card-icon purple" aria-hidden="true">✎</span>
+              <strong>Écrire avec justesse</strong>
+              <span>Un e-mail, un texte, une nouvelle idée.</span>
+            </button>
+
+            <button type="button"
+              data-prompt="Explique-moi simplement comment fonctionne une intelligence artificielle.">
+              <span class="card-icon blue" aria-hidden="true">◈</span>
+              <strong>Comprendre simplement</strong>
+              <span>Des explications claires, à votre rythme.</span>
+            </button>
+
+            <button type="button"
+              data-prompt="Aide-moi à transformer mon idée de projet en plan d’action.">
+              <span class="card-icon peach" aria-hidden="true">↗</span>
+              <strong>Donner vie à un projet</strong>
+              <span>Passer de l’intuition aux prochaines étapes.</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="messages" class="messages"
+          aria-label="Conversation avec Lorecy"></section>
+      </div>
+
+      <footer class="composer-area">
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="prompt">Votre message à Lorecy</label>
+          <textarea id="prompt" rows="1" maxlength="12000"
+            placeholder="Demandez quelque chose à Lorecy…"
+            required></textarea>
+
+          <div class="composer-bottom">
+            <span>Entrée pour envoyer · Maj + Entrée pour une ligne</span>
+            <button id="send" type="submit" aria-label="Envoyer le message">
+              ↑
+            </button>
+            <button id="stop" type="button" hidden>Arrêter</button>
+          </div>
+        </form>
+
+        <p class="disclaimer">
+          Lorecy peut se tromper. Vérifiez les informations importantes.
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
